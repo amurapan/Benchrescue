@@ -1,0 +1,55 @@
+{
+  "name": "benchrescue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-backed recovery planning for industrial test labs in Jira",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run build && npm test",
+    "forge": "forge",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"tests/**/*.ts\" \"e2e/**/*.ts\" \"scripts/**/*.ts\" \"*.json\" \"*.mts\" \"playwright.config.ts\" \"manifest.yml\""
+  },
+  "dependencies": {
+    "@forge/api": "8.6.0",
+    "@forge/bridge": "7.5.0",
+    "@forge/kvs": "2.1.4",
+    "@forge/resolver": "2.0.2",
+    "@js-temporal/polyfill": "0.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@forge/cli": "16.1.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "prettier": "3.10.2",
+    "tsx": "^4.20.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2",
+    "yaml": "^2.8.0"
+  },
+  "overrides": {
+    "prosemirror-view": "1.44.2",
+    "glob": {
+      ".": "14.0.8",
+      "minimatch": "11.0.11"
+    },
+    "readdir-glob": {
+      "minimatch": "11.0.11"
+    }
+  }
+}

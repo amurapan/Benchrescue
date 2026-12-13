@@ -1,0 +1,7500 @@
+{
+  "generatedAt": "2026-12-13T17:40:24.476Z",
+  "runtime": "v24.22.3",
+  "synthetic": true,
+  "fixture": "src/fixtures/sample.ts • sampleSnapshot()",
+  "dateOrigin": "2026-12-14T04:00:00.000Z",
+  "timezone": "Asia/Almaty",
+  "gridMinutes": 30,
+  "method": "For every device and shift, enumerate 1-, 2- and 3-hour outages fully inside the shift at half-hour starts. Use the original eight-test plan each time, before any work begins. Compare the same least-disruption solver and search budgets with all non-overlapping assignments frozen (limited) and without added locks (flexible). Validate every complete plan. An incomplete search is never counted as proof of impossibility.",
+  "scope": "A controlled comparison of two allowed sets of changes on one synthetic fixture. No operator performance, customer outcomes, frequency of outages or probability of recovery in a real lab is estimated.",
+  "baseline": [
+    {
+      "test": "BR-101",
+      "start": 0,
+      "equipment": "chamber-a",
+      "operator": "maya"
+    },
+    {
+      "test": "BR-102",
+      "start": 0,
+      "equipment": "chamber-b",
+      "operator": "owen"
+    },
+    {
+      "test": "BR-103",
+      "start": 60,
+      "equipment": "electrical",
+      "operator": "maya"
+    },
+    {
+      "test": "BR-104",
+      "start": 60,
+      "equipment": "chamber-b",
+      "operator": "owen"
+    },
+    {
+      "test": "BR-105",
+      "start": 120,
+      "equipment": "electrical",
+      "operator": "maya"
+    },
+    {
+      "test": "BR-106",
+      "start": 300,
+      "equipment": "chamber-a",
+      "operator": "owen"
+    },
+    {
+      "test": "BR-107",
+      "start": 1440,
+      "equipment": "chamber-a",
+      "operator": "maya"
+    },
+    {
+      "test": "BR-108",
+      "start": 1560,
+      "equipment": "electrical",
+      "operator": "owen"
+    }
+  ],
+  "input": {
+    "schemaVersion": 1,
+    "version": "sample-v1",
+    "projectKey": "BR",
+    "title": "Battery systems · validation lab",
+    "origin": "sample",
+    "startsAt": "2026-12-14T04:00:00.000Z",
+    "timezone": "Asia/Almaty",
+    "horizonMinutes": 1920,
+    "slotMinutes": 30,
+    "equipment": [
+      {
+        "id": "chamber-a",
+        "name": "Thermal chamber A",
+        "kind": "Environmental",
+        "availability": [
+          {
+            "start": 0,
+            "end": 480
+          },
+          {
+            "start": 1440,
+            "end": 1920
+          }
+        ],
+        "downtime": [],
+        "calibrationUntil": 1920
+      },
+      {
+        "id": "chamber-b",
+        "name": "Thermal chamber B",
+        "kind": "Environmental",
+        "availability": [
+          {
+            "start": 0,
+            "end": 480
+          },
+          {
+            "start": 1440,
+            "end": 1920
+          }
+        ],
+        "downtime": [],
+        "calibrationUntil": 1920
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical bench",
+        "kind": "Electrical",
+        "availability": [
+          {
+            "start": 0,
+            "end": 480
+          },
+          {
+            "start": 1440,
+            "end": 1920
+          }
+        ],
+        "downtime": [],
+        "calibrationUntil": 1920
+      }
+    ],
+    "operators": [
+      {
+        "id": "maya",
+        "name": "Maya Singh",
+        "availability": [
+          {
+            "start": 0,
+            "end": 480
+          },
+          {
+            "start": 1440,
+            "end": 1920
+          }
+        ],
+        "skills": [
+          {
+            "name": "thermal",
+            "validUntil": 1920
+          },
+          {
+            "name": "electrical",
+            "validUntil": 1920
+          }
+        ]
+      },
+      {
+        "id": "owen",
+        "name": "Owen Chen",
+        "availability": [
+          {
+            "start": 0,
+            "end": 480
+          },
+          {
+            "start": 1440,
+            "end": 1920
+          }
+        ],
+        "skills": [
+          {
+            "name": "thermal",
+            "validUntil": 1920
+          },
+          {
+            "name": "electrical",
+            "validUntil": 1920
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": "thermal-a",
+        "issueKey": "BR-101",
+        "summary": "Battery pack · thermal acceptance",
+        "duration": 60,
+        "release": 0,
+        "deadline": 60,
+        "dependencies": [],
+        "equipmentIds": [
+          "chamber-a",
+          "chamber-b"
+        ],
+        "requiredSkills": [
+          "thermal"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "thermal-a",
+          "start": 0,
+          "equipmentId": "chamber-a",
+          "operatorId": "maya"
+        }
+      },
+      {
+        "id": "thermal-b",
+        "issueKey": "BR-102",
+        "summary": "Power module · cold start",
+        "duration": 60,
+        "release": 0,
+        "deadline": 180,
+        "dependencies": [],
+        "equipmentIds": [
+          "chamber-a",
+          "chamber-b"
+        ],
+        "requiredSkills": [
+          "thermal"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "thermal-b",
+          "start": 0,
+          "equipmentId": "chamber-b",
+          "operatorId": "owen"
+        }
+      },
+      {
+        "id": "electrical-a",
+        "issueKey": "BR-103",
+        "summary": "Battery pack · insulation resistance",
+        "duration": 60,
+        "release": 0,
+        "deadline": 180,
+        "dependencies": [
+          "thermal-a"
+        ],
+        "equipmentIds": [
+          "electrical"
+        ],
+        "requiredSkills": [
+          "electrical"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "electrical-a",
+          "start": 60,
+          "equipmentId": "electrical",
+          "operatorId": "maya"
+        }
+      },
+      {
+        "id": "thermal-d",
+        "issueKey": "BR-104",
+        "summary": "Sensor housing · thermal drift",
+        "duration": 60,
+        "release": 0,
+        "deadline": 240,
+        "dependencies": [],
+        "equipmentIds": [
+          "chamber-a",
+          "chamber-b"
+        ],
+        "requiredSkills": [
+          "thermal"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "thermal-d",
+          "start": 60,
+          "equipmentId": "chamber-b",
+          "operatorId": "owen"
+        }
+      },
+      {
+        "id": "electrical-e",
+        "issueKey": "BR-105",
+        "summary": "Controller · power stability",
+        "duration": 60,
+        "release": 0,
+        "deadline": 240,
+        "dependencies": [],
+        "equipmentIds": [
+          "electrical"
+        ],
+        "requiredSkills": [
+          "electrical"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "electrical-e",
+          "start": 120,
+          "equipmentId": "electrical",
+          "operatorId": "maya"
+        }
+      },
+      {
+        "id": "soak-f",
+        "issueKey": "BR-106",
+        "summary": "Drive unit · heat soak",
+        "duration": 120,
+        "release": 240,
+        "deadline": 480,
+        "dependencies": [],
+        "equipmentIds": [
+          "chamber-a",
+          "chamber-b"
+        ],
+        "requiredSkills": [
+          "thermal"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "soak-f",
+          "start": 300,
+          "equipmentId": "chamber-a",
+          "operatorId": "owen"
+        }
+      },
+      {
+        "id": "thermal-g",
+        "issueKey": "BR-107",
+        "summary": "Validation batch · temperature cycle",
+        "duration": 120,
+        "release": 1440,
+        "deadline": 1800,
+        "dependencies": [],
+        "equipmentIds": [
+          "chamber-a",
+          "chamber-b"
+        ],
+        "requiredSkills": [
+          "thermal"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "thermal-g",
+          "start": 1440,
+          "equipmentId": "chamber-a",
+          "operatorId": "maya"
+        }
+      },
+      {
+        "id": "electrical-h",
+        "issueKey": "BR-108",
+        "summary": "Validation batch · final electrical",
+        "duration": 60,
+        "release": 1440,
+        "deadline": 1920,
+        "dependencies": [
+          "thermal-g"
+        ],
+        "equipmentIds": [
+          "electrical"
+        ],
+        "requiredSkills": [
+          "electrical"
+        ],
+        "deadlineType": "hard",
+        "frozen": false,
+        "baseline": {
+          "jobId": "electrical-h",
+          "start": 1560,
+          "equipmentId": "electrical",
+          "operatorId": "owen"
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total": 234,
+    "overlapsOriginalBooking": 78,
+    "counts": {
+      "direct-sufficient": 56,
+      "infeasible": 8,
+      "unaffected": 156,
+      "wider-change-required": 14
+    },
+    "limited": {
+      "INFEASIBLE": 22,
+      "OPTIMAL": 212
+    },
+    "flexible": {
+      "INFEASIBLE": 8,
+      "OPTIMAL": 226
+    },
+    "byEquipment": [
+      {
+        "id": "chamber-a",
+        "name": "Thermal chamber A",
+        "counts": {
+          "direct-sufficient": 29,
+          "unaffected": 43,
+          "wider-change-required": 6
+        }
+      },
+      {
+        "id": "chamber-b",
+        "name": "Thermal chamber B",
+        "counts": {
+          "direct-sufficient": 12,
+          "unaffected": 66
+        }
+      },
+      {
+        "id": "electrical",
+        "name": "Electrical bench",
+        "counts": {
+          "direct-sufficient": 15,
+          "infeasible": 8,
+          "unaffected": 47,
+          "wider-change-required": 8
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 0,
+      "duration": 60,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 163
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 30,
+      "duration": 60,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 162
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 60,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 90,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 120,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 87
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 150,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 87
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 180,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 210,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 240,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 270,
+      "duration": 60,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 300,
+      "duration": 60,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 330,
+      "duration": 60,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 360,
+      "duration": 60,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 390,
+      "duration": 60,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 420,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 0,
+      "duration": 120,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 160
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 30,
+      "duration": 120,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-b",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 227
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 60,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 90,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 83
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 120,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 150,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 180,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 210,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 240,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 270,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 300,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 330,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 360,
+      "duration": 120,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 0,
+      "duration": 180,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-b",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 225
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 30,
+      "duration": 180,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-b",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 278
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 60,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 83
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 90,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 120,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 150,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 180,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 210,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 80
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 240,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 270,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 300,
+      "duration": 180,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 1440,
+      "duration": 60,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 1470,
+      "duration": 60,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 1500,
+      "duration": 60,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 1530,
+      "duration": 60,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 1560,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 1590,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 1620,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 1650,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 1680,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 1710,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 1740,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 1770,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 1800,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 1830,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 1860,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 1440,
+      "duration": 120,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 1470,
+      "duration": 120,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 1500,
+      "duration": 120,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 1530,
+      "duration": 120,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 1560,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 1590,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 1620,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 1650,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 1680,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 1710,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 1740,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 1770,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 1800,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 1440,
+      "duration": 180,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 1470,
+      "duration": 180,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 1500,
+      "duration": 180,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 100
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 1530,
+      "duration": 180,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 98
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 1560,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 100
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 1590,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 1620,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 1650,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 1680,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 1710,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 1740,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 0,
+      "duration": 60,
+      "direct": [
+        "BR-102"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 144
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 30,
+      "duration": 60,
+      "direct": [
+        "BR-102",
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 60,
+      "duration": 60,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 90,
+      "duration": 60,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 17
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 120,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 87
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 150,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 87
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 180,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 210,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 240,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 270,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 300,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 330,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 360,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 390,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 420,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 0,
+      "duration": 120,
+      "direct": [
+        "BR-102",
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 19
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 30,
+      "duration": 120,
+      "direct": [
+        "BR-102",
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 17
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 153
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 60,
+      "duration": 120,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 16
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 90,
+      "duration": 120,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 83
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 120,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 150,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 180,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 210,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 240,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 270,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 300,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 330,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 360,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 0,
+      "duration": 180,
+      "direct": [
+        "BR-102",
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 16
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 151
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 30,
+      "duration": 180,
+      "direct": [
+        "BR-102",
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 206
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 60,
+      "duration": 180,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 90,
+      "duration": 180,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 120,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 150,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 180,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 81
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 210,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 80
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 240,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 270,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 300,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 1440,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 1470,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 1500,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 1530,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 1560,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 1590,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 1620,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 1650,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 1680,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 1710,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 1740,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 1770,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 1800,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 1830,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 1860,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 1440,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 1470,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 1500,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 1530,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 1560,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 1590,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 1620,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 1650,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 1680,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 1710,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 1740,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 1770,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 1800,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 1440,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 1470,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 1500,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 100
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 1530,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 98
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 1560,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 100
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 1590,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 1620,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 104
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 1650,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 1680,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 1710,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 1740,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 0,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 91
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 30,
+      "duration": 60,
+      "direct": [
+        "BR-103"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-103",
+            "start": 90,
+            "equipment": "electrical",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 150,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 60,
+      "duration": 60,
+      "direct": [
+        "BR-103"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-103",
+            "start": 120,
+            "equipment": "electrical",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 90,
+      "duration": 60,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 120,
+      "duration": 60,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 150,
+      "duration": 60,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 0,
+            "equipment": "electrical",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 149
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 180,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 210,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 240,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 270,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 300,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 330,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 360,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 390,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 420,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 0,
+      "duration": 120,
+      "direct": [
+        "BR-103"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-103",
+            "start": 120,
+            "equipment": "electrical",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 85
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 30,
+      "duration": 120,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 60,
+      "duration": 120,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 3
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 90,
+      "duration": 120,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 120,
+      "duration": 120,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 0,
+            "equipment": "electrical",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 145
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 150,
+      "duration": 120,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 0,
+            "equipment": "electrical",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 149
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 180,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 210,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 240,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 270,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 300,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 330,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 360,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 0,
+      "duration": 180,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 30,
+      "duration": 180,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 60,
+      "duration": 180,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 3
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 90,
+      "duration": 180,
+      "direct": [
+        "BR-103",
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "infeasible",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 120,
+      "duration": 180,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 0,
+            "equipment": "electrical",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 145
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 150,
+      "duration": 180,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 0,
+            "equipment": "electrical",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 149
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 180,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 210,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 240,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 270,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 300,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "10:00",
+      "startOffset": 1440,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:30",
+      "startOffset": 1470,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "11:00",
+      "startOffset": 1500,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:30",
+      "startOffset": 1530,
+      "duration": 60,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "12:00",
+      "startOffset": 1560,
+      "duration": 60,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 94
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:30",
+      "startOffset": 1590,
+      "duration": 60,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 98
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "13:00",
+      "startOffset": 1620,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:30",
+      "startOffset": 1650,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "14:00",
+      "startOffset": 1680,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:30",
+      "startOffset": 1710,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "15:00",
+      "startOffset": 1740,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:30",
+      "startOffset": 1770,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "16:00",
+      "startOffset": 1800,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:30",
+      "startOffset": 1830,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "17:00",
+      "startOffset": 1860,
+      "duration": 60,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "11:00",
+      "startOffset": 1440,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "11:30",
+      "startOffset": 1470,
+      "duration": 120,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "12:00",
+      "startOffset": 1500,
+      "duration": 120,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "12:30",
+      "startOffset": 1530,
+      "duration": 120,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 94
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "13:00",
+      "startOffset": 1560,
+      "duration": 120,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 98
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "13:30",
+      "startOffset": 1590,
+      "duration": 120,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "14:00",
+      "startOffset": 1620,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "14:30",
+      "startOffset": 1650,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "15:00",
+      "startOffset": 1680,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "15:30",
+      "startOffset": 1710,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "16:00",
+      "startOffset": 1740,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "16:30",
+      "startOffset": 1770,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 82
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "17:00",
+      "startOffset": 1800,
+      "duration": 120,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "12:00",
+      "startOffset": 1440,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "12:30",
+      "startOffset": 1470,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "13:00",
+      "startOffset": 1500,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 94
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "13:30",
+      "startOffset": 1530,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 98
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "14:00",
+      "startOffset": 1560,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1740,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1740,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 102
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "14:30",
+      "startOffset": 1590,
+      "duration": 180,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1770,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 16
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1770,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 106
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "15:00",
+      "startOffset": 1620,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 78
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "15:30",
+      "startOffset": 1650,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 78
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "16:00",
+      "startOffset": 1680,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 78
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "16:30",
+      "startOffset": 1710,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 78
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "17:00",
+      "startOffset": 1740,
+      "duration": 180,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 80
+      }
+    }
+  ]
+}

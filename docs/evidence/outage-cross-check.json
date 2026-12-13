@@ -1,0 +1,13 @@
+{
+  "sourceSHA256": "b193348de87c96256cade39bcf393d68e408f370fb692b8bec132085c32c4a55",
+  "outageWindows": 234,
+  "solverCallsChecked": 468,
+  "assignmentSetsChecked": 438,
+  "counts": {
+    "unaffected": 156,
+    "direct-sufficient": 56,
+    "wider-change-required": 14,
+    "infeasible": 8
+  },
+  "scope": "One all-hard-deadline fixture, half-hour grid. Feasibility and the minimum number of changed assignments were checked with an independent Python subset enumeration. Secondary cost ordering, Jira runtime and customer benefit are outside this check."
+}

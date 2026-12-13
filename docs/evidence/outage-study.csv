@@ -1,0 +1,235 @@
+equipment,day,start,end,durationMinutes,directKeys,dependentKeys,restrictedStatus,flexibleStatus,flexibleChangedCount,changedKeys,outcome
+chamber-a,2026-12-14,09:00,10:00,60,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,09:30,10:30,60,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,10:00,11:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,10:30,11:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:00,12:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:30,12:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,13:30,14:30,60,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,14:00,15:00,60,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,14:30,15:30,60,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,15:00,16:00,60,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,15:30,16:30,60,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,09:00,11:00,120,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,09:30,11:30,120,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,10:00,12:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,10:30,12:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:00,13:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:30,13:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,12:30,14:30,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,13:00,15:00,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,13:30,15:30,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,14:00,16:00,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,14:30,16:30,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,15:00,17:00,120,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,09:00,12:00,180,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,09:30,12:30,180,BR-101,BR-103,INFEASIBLE,OPTIMAL,2,BR-101 BR-102,wider-change-required
+chamber-a,2026-12-14,10:00,13:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,10:30,13:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:00,14:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-14,11:30,14:30,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,12:00,15:00,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,12:30,15:30,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,13:00,16:00,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,13:30,16:30,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-14,14:00,17:00,180,BR-106,,OPTIMAL,OPTIMAL,1,BR-106,direct-sufficient
+chamber-a,2026-12-15,09:00,10:00,60,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,09:30,10:30,60,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:00,11:00,60,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:30,11:30,60,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,11:00,12:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,11:30,12:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:30,14:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,14:00,15:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,14:30,15:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,15:00,16:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,15:30,16:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,09:00,11:00,120,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,09:30,11:30,120,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:00,12:00,120,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:30,12:30,120,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,11:00,13:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,11:30,13:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:30,14:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:00,15:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:30,15:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,14:00,16:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,14:30,16:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,15:00,17:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,09:00,12:00,180,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,09:30,12:30,180,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:00,13:00,180,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,10:30,13:30,180,BR-107,BR-108,OPTIMAL,OPTIMAL,1,BR-107,direct-sufficient
+chamber-a,2026-12-15,11:00,14:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,11:30,14:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:00,15:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,12:30,15:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:00,16:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,13:30,16:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-a,2026-12-15,14:00,17:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,09:00,10:00,60,BR-102,,OPTIMAL,OPTIMAL,1,BR-102,direct-sufficient
+chamber-b,2026-12-14,09:30,10:30,60,BR-102 BR-104,,OPTIMAL,OPTIMAL,2,BR-102 BR-104,direct-sufficient
+chamber-b,2026-12-14,10:00,11:00,60,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,10:30,11:30,60,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,11:00,12:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,11:30,12:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:30,14:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,14:00,15:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,14:30,15:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,15:00,16:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,15:30,16:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,09:00,11:00,120,BR-102 BR-104,,OPTIMAL,OPTIMAL,2,BR-102 BR-104,direct-sufficient
+chamber-b,2026-12-14,09:30,11:30,120,BR-102 BR-104,,OPTIMAL,OPTIMAL,2,BR-102 BR-104,direct-sufficient
+chamber-b,2026-12-14,10:00,12:00,120,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,10:30,12:30,120,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,11:00,13:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,11:30,13:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:30,14:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:00,15:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:30,15:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,14:00,16:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,14:30,16:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,15:00,17:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,09:00,12:00,180,BR-102 BR-104,,OPTIMAL,OPTIMAL,2,BR-102 BR-104,direct-sufficient
+chamber-b,2026-12-14,09:30,12:30,180,BR-102 BR-104,,OPTIMAL,OPTIMAL,2,BR-102 BR-104,direct-sufficient
+chamber-b,2026-12-14,10:00,13:00,180,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,10:30,13:30,180,BR-104,,OPTIMAL,OPTIMAL,1,BR-104,direct-sufficient
+chamber-b,2026-12-14,11:00,14:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,11:30,14:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:00,15:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,12:30,15:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:00,16:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,13:30,16:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-14,14:00,17:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:00,10:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:30,10:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:00,11:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:30,11:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:00,12:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:30,12:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:30,14:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,14:00,15:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,14:30,15:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,15:00,16:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,15:30,16:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:00,11:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:30,11:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:00,12:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:30,12:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:00,13:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:30,13:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:30,14:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:00,15:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:30,15:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,14:00,16:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,14:30,16:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,15:00,17:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:00,12:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,09:30,12:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:00,13:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,10:30,13:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:00,14:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,11:30,14:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:00,15:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,12:30,15:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:00,16:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,13:30,16:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+chamber-b,2026-12-15,14:00,17:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,09:00,10:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,09:30,10:30,60,BR-103,,INFEASIBLE,OPTIMAL,2,BR-103 BR-105,wider-change-required
+electrical,2026-12-14,10:00,11:00,60,BR-103,,INFEASIBLE,OPTIMAL,2,BR-103 BR-105,wider-change-required
+electrical,2026-12-14,10:30,11:30,60,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,11:00,12:00,60,BR-105,,OPTIMAL,OPTIMAL,1,BR-105,direct-sufficient
+electrical,2026-12-14,11:30,12:30,60,BR-105,,INFEASIBLE,OPTIMAL,2,BR-102 BR-105,wider-change-required
+electrical,2026-12-14,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:30,14:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,14:00,15:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,14:30,15:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,15:00,16:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,15:30,16:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,09:00,11:00,120,BR-103,,INFEASIBLE,OPTIMAL,2,BR-103 BR-105,wider-change-required
+electrical,2026-12-14,09:30,11:30,120,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,10:00,12:00,120,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,10:30,12:30,120,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,11:00,13:00,120,BR-105,,INFEASIBLE,OPTIMAL,2,BR-102 BR-105,wider-change-required
+electrical,2026-12-14,11:30,13:30,120,BR-105,,INFEASIBLE,OPTIMAL,2,BR-102 BR-105,wider-change-required
+electrical,2026-12-14,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,12:30,14:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:00,15:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:30,15:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,14:00,16:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,14:30,16:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,15:00,17:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,09:00,12:00,180,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,09:30,12:30,180,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,10:00,13:00,180,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,10:30,13:30,180,BR-103 BR-105,,INFEASIBLE,INFEASIBLE,,,infeasible
+electrical,2026-12-14,11:00,14:00,180,BR-105,,INFEASIBLE,OPTIMAL,2,BR-102 BR-105,wider-change-required
+electrical,2026-12-14,11:30,14:30,180,BR-105,,INFEASIBLE,OPTIMAL,2,BR-102 BR-105,wider-change-required
+electrical,2026-12-14,12:00,15:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,12:30,15:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:00,16:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,13:30,16:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-14,14:00,17:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,09:00,10:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,09:30,10:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,10:00,11:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,10:30,11:30,60,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:00,12:00,60,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:30,12:30,60,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,12:00,13:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,12:30,13:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:00,14:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:30,14:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,14:00,15:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,14:30,15:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,15:00,16:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,15:30,16:30,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,16:00,17:00,60,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,09:00,11:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,09:30,11:30,120,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,10:00,12:00,120,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,10:30,12:30,120,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:00,13:00,120,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:30,13:30,120,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,12:00,14:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,12:30,14:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:00,15:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:30,15:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,14:00,16:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,14:30,16:30,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,15:00,17:00,120,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,09:00,12:00,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,09:30,12:30,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,10:00,13:00,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,10:30,13:30,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:00,14:00,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,11:30,14:30,180,BR-108,,OPTIMAL,OPTIMAL,1,BR-108,direct-sufficient
+electrical,2026-12-15,12:00,15:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,12:30,15:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:00,16:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,13:30,16:30,180,,,OPTIMAL,OPTIMAL,0,,unaffected
+electrical,2026-12-15,14:00,17:00,180,,,OPTIMAL,OPTIMAL,0,,unaffected
