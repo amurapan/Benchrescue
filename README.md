@@ -4,7 +4,9 @@ Recover an industrial test schedule after equipment fails. Identify exposed work
 
 Built for Codegeist 2026, **Apps for Specialized Industries**, with a Forge Custom UI, Jira issue panel, Rovo agent and `rovo:mcp` tools.
 
-[Try the planner](https://benchrescue.vercel.app/) · [Watch the 2:58 demo](https://benchrescue.vercel.app/video) · [Explore 234 outages](https://benchrescue.vercel.app/study) · [Видео с переводом](https://benchrescue.vercel.app/video?lang=ru) · [Сценарии](https://benchrescue.vercel.app/study-ru)
+[Try the planner](https://benchrescue.vercel.app/) · [Watch the 2:58 demo](https://benchrescue.vercel.app/video) · [Compare 330 outages](https://benchrescue.vercel.app/study) · [Видео с переводом](https://benchrescue.vercel.app/video?lang=ru) · [Сценарии](https://benchrescue.vercel.app/study-ru)
+
+[Russian audit against the hackathon playbook](docs/HACKATHONS_ALL_AUDIT_RU.md)
 
 ## Try one recovery
 
@@ -122,7 +124,7 @@ On complete application, accepted outage windows and the final application recor
 
 In the supplied eight-test sample, thermal chamber A goes offline at 09:00. A battery needs a full hour before its 10:00 deadline. Chamber B is booked for cold start at 09:00 and drift at 10:00. Move the battery to B at 09:00 and the cold start to 11:00. All six other assignments, including dependent insulation at 10:00, remain unchanged. The locked version is infeasible.
 
-The [outage experiment](docs/evidence/outage-study.json) uses the same starting plan for 234 single outages across two shifts. Of the 78 that overlap bookings, 56 can be repaired by changing only directly blocked tests. In 14 more, a wider change is required. The remaining eight are infeasible. A separate Python enumeration verified all 468 decisions and 438 complete plans. These are controlled examples, not field data.
+The [330-case outage experiment](docs/evidence/outage-study.json) uses the same starting plan for 330 single outages across two shifts. Of the 98 that overlap bookings, 72 can be repaired by changing only directly blocked tests. Allowing their dependents to move also repairs 72. Allowing any unlocked booking to move repairs 90, including 18 additional windows. Eight are infeasible in this model. Independent Python enumeration verified all 990 policy decisions and the minimum number of changed bookings in every complete plan. These are controlled examples, not field data.
 
 ```sh
 npx tsx scripts/outage-study.ts

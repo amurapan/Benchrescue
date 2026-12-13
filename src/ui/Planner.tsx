@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { type Snapshot, type Scenario, type SolveResult, timeLabel, emptyScenario } from '../core/model';
 import { alternativeChecks, explainMove, exposure, keyFor, equipmentName, personName } from '../core/explain';
+import type { MoveScope } from '../core/scope';
 import { outageImpact } from '../core/solver';
 import { isSolution, preference, statusLabel, plural, outageSummary, titleFor, range } from './presentation';
 import type { PlanRecord, ApplyRecord } from '../service/contracts';
@@ -142,13 +143,45 @@ export function OutageEditor({
   );
 }
 
+function MoveScopePicker({
+  scope,
+  onScopeChange,
+  scopeLocks,
+  busy,
+  s,
+}: Pick<PlannerProps, 'scope' | 'onScopeChange' | 'scopeLocks' | 'busy' | 's'>) {
+  if (!onScopeChange) return null;
+  return (
+    <div className="move-scope">
+      <label>
+        Which tests may move?
+        <select value={scope} disabled={busy} onChange={(e) => onScopeChange(e.target.value as MoveScope)}>
+          <option value="all">All unlocked tests</option>
+          <option value="direct">Blocked tests only</option>
+          <option value="chain">Blocked tests and dependents</option>
+        </select>
+      </label>
+      <div aria-live="polite">
+        {scope === 'all'
+          ? 'Tests may change time, equipment or operator. Check whether fewer can move.'
+          : scopeLocks.length
+            ? 'Held in this run · ' + scopeLocks.map((id) => keyFor(s, id)).join(', ')
+            : 'No other bookings are held by this restriction.'}
+        {scope !== 'all' && <p>Manual locks stay in place. Change the selector to lift this restriction.</p>}
+      </div>
+    </div>
+  );
+}
+
 function Exposure({
+  scopePicker,
   s,
   sc,
   busy,
   onLock,
   client,
 }: {
+  scopePicker?: React.ReactNode;
   s: Snapshot;
   sc: Scenario;
   busy: boolean;
@@ -243,6 +276,7 @@ function Exposure({
               )}
             </div>
           )}
+          {scopePicker}
         </>
       )}
     </section>
@@ -390,6 +424,9 @@ function ExportPlan({ plan }: { plan: PlanRecord }) {
 
 interface PlannerProps {
   preview?: boolean;
+  scope: MoveScope;
+  scopeLocks: string[];
+  onScopeChange?: (scope: MoveScope) => void;
   s: Snapshot;
   sc: Scenario;
   plans: PlanRecord[];
@@ -406,6 +443,9 @@ interface PlannerProps {
 }
 
 export function Planner({
+  scope,
+  scopeLocks,
+  onScopeChange,
   preview,
   s,
   sc,
@@ -434,7 +474,9 @@ export function Planner({
         ? sc.frozenJobIds.filter((i) => i !== id)
         : [...sc.frozenJobIds, id],
     });
+  const scopePicker = <MoveScopePicker {...{ scope, scopeLocks, onScopeChange, busy, s }} />;
   const props = {
+    scopeLocks,
     s,
     sc,
     client,
@@ -542,7 +584,10 @@ export function Planner({
           />
         </>
       )}
-      {!applied && !valid && <Exposure {...{ s, sc, client, busy, onLock }} />}
+      {!applied && !valid && (
+        <Exposure {...{ s, sc, client, busy, onLock }} scopePicker={scope === 'all' ? scopePicker : null} />
+      )}
+      {!applied && scope !== 'all' && scopePicker}
       {active && !applied && activeStatus === 'TIMEOUT' && (
         <button className="text-button" onClick={onCalculate} disabled={busy}>
           Retry calculation

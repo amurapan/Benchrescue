@@ -8,7 +8,7 @@ export function HostedNavigation() {
     <div className="project hosted-nav">
       <span className="environment">Demo lab</span>
       <a className="more-cases" href="/study" target="_blank" rel="noopener">
-        234 scenarios
+        330 scenarios
       </a>
       <a className="film-link" href="/video" target="_blank" rel="noopener">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

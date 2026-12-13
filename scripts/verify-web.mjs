@@ -89,8 +89,12 @@ try {
   console.log('Planner: trace, explicit approval, verified application and reset.');
   for (const path of ['/study', '/study-ru']) {
     await go(path);
-    await p.locator('#detail a.test').waitFor();
-    assert.equal(await p.locator('#detail a.test').getAttribute('href'), '/?case=29');
+    await p.locator('#detail a[data-scope=all]').waitFor();
+    assert.equal(await p.locator('#detail tbody tr').count(), 3);
+    assert.equal(
+      await p.locator('#detail tbody tr td:nth-child(2)').nth(0).getAttribute('data-status'),
+      'INFEASIBLE',
+    );
     await layout(path.slice(1));
     const links = await p.evaluate(() => {
       const result = new Set();
@@ -100,7 +104,11 @@ try {
           duration.click();
           for (const slot of document.querySelectorAll('#grid button')) {
             slot.click();
-            result.add(document.querySelector('#detail a.test').href);
+            result.add(
+              new URL(document.querySelector('#detail a[data-scope=all]').href).origin +
+                new URL(document.querySelector('#detail a[data-scope=all]').href).pathname +
+                new URL(document.querySelector('#detail a[data-scope=all]').href).search,
+            );
           }
         }
       }
@@ -108,10 +116,38 @@ try {
     });
     assert.deepEqual(
       new Set(links),
-      new Set(Array.from({ length: 234 }, (_, i) => origin + '/?case=' + (i + 1))),
+      new Set(Array.from({ length: 330 }, (_, i) => origin + '/?case=' + (i + 1))),
     );
-    console.log(path, links.length, 'distinct interactive outage links.');
+    console.log(
+      path,
+      links.length,
+      'distinct interactive outage links and 3 adjacent comparison cases verified.',
+    );
   }
+  await go('/?case=159&scope=direct');
+  await p.locator('.calculate').waitFor();
+  const moveScope = p.getByLabel('Which tests may move?');
+  assert.equal(await moveScope.inputValue(), 'direct');
+  assert.match(await p.locator('.move-scope [aria-live]').innerText(), /BR-101[\s\S]*BR-102/);
+  await p.locator('.calculate').click();
+  await p.getByRole('heading', { name: 'What prevents a complete plan' }).waitFor();
+  assert.equal(await btn('Review changes').count(), 0);
+  await moveScope.selectOption('all');
+  await p.locator('.calculate').click();
+  await btn('Review changes').waitFor();
+  assert.match(await p.locator('.choice').first().innerText(), /2 changes/);
+  await p.locator('.test-list summary').click();
+  await p.getByLabel('Lock BR-103').click();
+  await moveScope.selectOption('direct');
+  assert.match(await p.locator('.move-scope [aria-live]').innerText(), /BR-101[\s\S]*BR-105/);
+  assert.equal(
+    await p.locator('.test-list').getByRole('button', { name: 'Unlock BR-103' }).getAttribute('aria-pressed'),
+    'true',
+  );
+  await moveScope.selectOption('all');
+  await p.locator('.calculate').click();
+  await p.getByRole('heading', { name: 'What prevents a complete plan' }).waitFor();
+  console.log('Move policies: direct-only infeasible, all-unlocked recovery, and manual locks preserved.');
   await go('/?case=159');
   await p.locator('.calculate').waitFor();
   assert.deepEqual(

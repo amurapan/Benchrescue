@@ -22,7 +22,7 @@ const inputs = JSON.parse(raw).cases.map(({ equipmentId, startOffset, duration }
   startOffset,
   duration,
 ]);
-assert.equal(inputs.length, 234);
+assert.equal(inputs.length, 330);
 const standalone = {
   name: 'offline-only',
   setup(b) {
@@ -51,7 +51,11 @@ const standalone = {
           const num=new URLSearchParams(window.location.search).get('case');
           if (!preview && num && /^[1-9][0-9]{0,2}$/.test(num)) {
             const row=${JSON.stringify(inputs)}[Number(num)-1];
-            if(row) scenario.outages=[{equipmentId:row[0],start:row[1],end:row[1]+row[2]}];
+            if(row) {
+              scenario.outages=[{equipmentId:row[0],start:row[1],end:row[1]+row[2]}];
+              const requested = new URLSearchParams(window.location.search).get('scope');
+              if (requested === 'direct'||requested === 'chain') setScope(requested);
+            }
           }
           setScenario(scenario);
         }`,

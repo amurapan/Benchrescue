@@ -26,6 +26,7 @@ docs/evidence/*
 !docs/submission/
 docs/submission/*
 !docs/submission/benchrescue-mcp/
+!docs/HACKATHONS_ALL_AUDIT_RU.md
 !docs/demo/
 docs/demo/*
 !docs/demo/revision/

@@ -1,8 +1,9 @@
 /**
  * Sensitivity check on one synthetic pre-shift schedule.
  * Run with: npx tsx scripts/outage-study.ts
- * The restricted comparison may move every directly blocked job in time and
- * across compatible equipment or operators. It locks all other assignments.
+ * Compare the exact same solver, fixture and budget under three lock policies:
+ * direct collisions, collisions plus the transitive dependency chain, and all
+ * bookings. The two restricted modes can still change time, device or operator.
  */
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
@@ -22,7 +23,8 @@ const s = sampleSnapshot();
 const original = s.jobs.map((j) => j.baseline);
 assert(validatePlan(s, emptyScenario(), original).valid);
 assert(s.jobs.every((j) => j.deadlineType === 'hard' && !j.frozen));
-const durations = [60, 120, 180];
+const budget = { maxMs: 5000, maxNodes: 200000 };
+const durations = [30, 60, 120, 180];
 const reportPath = 'docs/evidence/outage-study';
 const key = (id: string) => s.jobs.find((j) => j.id === id)!.issueKey;
 const date = (start: number) =>
@@ -35,7 +37,9 @@ const detail = (a: Assignment) => ({
 });
 const supported = (status: string) => status === 'OPTIMAL' || status === 'FEASIBLE';
 function inspect(sc: Scenario) {
-  const result = solve(s, sc);
+  const result = solve(s, sc, budget);
+  // A partial search would not establish the comparison. Refuse to publish it.
+  assert(result.stats.complete && ['OPTIMAL', 'INFEASIBLE'].includes(result.status));
   assert.notEqual(result.status, 'INVALID_INPUT');
   const found = supported(result.status);
   const changed = found
@@ -78,7 +82,17 @@ function testWindow(equipmentId: string, start: number, duration: number) {
   assert.equal(impact.baselineValidation.valid, direct.length === 0);
   const restricted = { ...full, frozenJobIds: s.jobs.filter((j) => !direct.includes(j.id)).map((j) => j.id) };
   const limited = inspect(restricted);
+  const chain = inspect({
+    ...full,
+    frozenJobIds: restricted.frozenJobIds.filter((id) => !impact.downstream.includes(id)),
+  });
   const flexible = inspect(full);
+  assert(!limited.found || chain.found);
+  assert(!chain.found || flexible.found);
+  if (chain.found) {
+    assert(chain.changes.every((c) => [...direct, ...impact.downstream].map(key).includes(c.test)));
+    assert(chain.changeCount! >= flexible.changeCount!);
+  }
   const keys = direct.map(key);
   if (limited.found) {
     assert.equal(limited.changeCount, direct.length);
@@ -97,9 +111,9 @@ function testWindow(equipmentId: string, start: number, duration: number) {
         ? 'infeasible'
         : limited.found && flexible.found
           ? 'direct-sufficient'
-          : limited.status === 'INFEASIBLE' && flexible.found
-            ? 'wider-change-required'
-            : 'inconclusive';
+          : chain.found
+            ? 'dependency-sufficient'
+            : 'wider-change-required';
   return {
     equipmentId,
     day: date(start),
@@ -111,20 +125,24 @@ function testWindow(equipmentId: string, start: number, duration: number) {
     dependent: impact.downstream.map(key),
     outcome,
     limited,
+    chain,
     flexible,
   };
 }
-const cases = s.equipment.flatMap((e) =>
-  e.availability.flatMap((w) =>
-    durations.flatMap((duration) => {
-      const rows = [];
-      for (let t = w.start; t + duration <= w.end; t += s.slotMinutes)
-        rows.push(testWindow(e.id, t, duration));
-      return rows;
-    }),
-  ),
-);
-assert.equal(cases.length, 234);
+const enumerate = (lengths: number[]) =>
+  s.equipment.flatMap((e) =>
+    e.availability.flatMap((w) =>
+      lengths.flatMap((duration) => {
+        const rows = [];
+        for (let t = w.start; t + duration <= w.end; t += s.slotMinutes)
+          rows.push(testWindow(e.id, t, duration));
+        return rows;
+      }),
+    ),
+  );
+// Case numbers are public URLs. Keep all original 60-, 120- and 180-minute cases at 1–234.
+const cases = [...enumerate(durations.slice(1)), ...enumerate([durations[0]])];
+assert.equal(cases.length, 330);
 assert.equal(
   new Set(cases.map((c) => [c.equipmentId, c.startOffset, c.duration].join('/'))).size,
   cases.length,
@@ -135,11 +153,35 @@ const counts = distribution(cases.map((c) => c.outcome));
 const first = cases.find((c) => c.equipmentId === 'chamber-a' && c.startOffset === 0 && c.duration === 180)!;
 assert.equal(first.outcome, 'wider-change-required');
 assert.equal(first.flexible.changes.length, 2);
+assert.equal(first.chain.status, 'INFEASIBLE');
+assert.deepEqual(counts, {
+  'direct-sufficient': 72,
+  infeasible: 8,
+  unaffected: 232,
+  'wider-change-required': 18,
+});
+const policyNames = ['limited', 'chain', 'flexible'] as const;
+const affected = cases.filter((c) => c.direct.length > 0);
+const wider = cases.filter((c) => c.outcome === 'wider-change-required');
+assert.equal(affected.length, 98);
+assert(
+  wider.every(
+    (c) =>
+      c.direct.length === 1 &&
+      c.flexible.changes.some((d) => ![...c.direct, ...c.dependent].includes(d.test)),
+  ),
+);
 const summary = {
   total: cases.length,
-  overlapsOriginalBooking: cases.filter((c) => c.direct.length > 0).length,
+  overlapsOriginalBooking: affected.length,
+  recoveredOverlaps: Object.fromEntries(
+    policyNames.map((p) => [p, affected.filter((c) => c[p].found).length]),
+  ),
+  additionalByBlockedTest: distribution(wider.map((c) => c.direct[0])),
+  additionalByDevice: distribution(wider.map((c) => c.equipmentId)),
   counts,
   limited: distribution(cases.map((c) => c.limited.status)),
+  chain: distribution(cases.map((c) => c.chain.status)),
   flexible: distribution(cases.map((c) => c.flexible.status)),
   byEquipment: s.equipment.map((e) => ({
     id: e.id,
@@ -148,7 +190,9 @@ const summary = {
   })),
 };
 const report = {
-  generatedAt: new Date().toISOString(),
+  schemaVersion: 2,
+  budget,
+  durations,
   runtime: process.version,
   synthetic: true,
   fixture: 'src/fixtures/sample.ts • sampleSnapshot()',
@@ -156,9 +200,14 @@ const report = {
   timezone: s.timezone,
   gridMinutes: s.slotMinutes,
   method:
-    'For every device and shift, enumerate 1-, 2- and 3-hour outages fully inside the shift at half-hour starts. Use the original eight-test plan each time, before any work begins. Compare the same least-disruption solver and search budgets with all non-overlapping assignments frozen (limited) and without added locks (flexible). Validate every complete plan. An incomplete search is never counted as proof of impossibility.',
+    'Every 30-, 60-, 120- or 180-minute outage fitting one shift, starting on a 30-minute boundary. Each run starts from the same eight assignments before the shift. The solver, hard constraints and least-disruption objective stay fixed. Only the extra locks change.',
+  policies: {
+    limited: 'Only tests overlapping downtime on the failed device can change.',
+    chain: 'Directly blocked tests and all their transitive successors can change.',
+    flexible: 'All unlocked bookings can change. Minimize changed assignments after deadline checks.',
+  },
   scope:
-    'A controlled comparison of two allowed sets of changes on one synthetic fixture. No operator performance, customer outcomes, frequency of outages or probability of recovery in a real lab is estimated.',
+    'One synthetic fixture. Intervals overlap and are not independent or sampled by failure frequency. No comparison with staff, commercial software, customer savings or Forge latency. Case IDs are one-based array positions. The first 234 are stable.',
   baseline: original.map(detail),
   input: s,
   summary,
@@ -166,8 +215,8 @@ const report = {
 };
 writeFileSync(reportPath + '.json', JSON.stringify(report, null, 2) + '\n');
 const rows = [
-  'equipment,day,start,end,durationMinutes,directKeys,dependentKeys,restrictedStatus,flexibleStatus,flexibleChangedCount,changedKeys,outcome',
-  ...cases.map((c) =>
+  'equipment,day,start,end,durationMinutes,directKeys,dependentKeys,restrictedStatus,flexibleStatus,flexibleChangedCount,changedKeys,outcome,caseId,withDependenciesStatus,withDependenciesChangedCount,withDependenciesChangedKeys,restrictedChangedCount',
+  ...cases.map((c, i) =>
     [
       c.equipmentId,
       c.day,
@@ -181,6 +230,11 @@ const rows = [
       c.flexible.changeCount,
       c.flexible.changes.map((d) => d.test).join(' '),
       c.outcome,
+      i + 1,
+      c.chain.status,
+      c.chain.changeCount,
+      c.chain.changes.map((d) => d.test).join(' '),
+      c.limited.changeCount,
     ].join(','),
   ),
 ];

@@ -45,7 +45,7 @@ export function withWebNavigation(contents) {
       .replace('<footer>', '<footer className="sample-footer">')
       .replace(
         '<span>{snapshot.slotMinutes}-minute grid</span>',
-        '<a className="small-only" href="/study" target="_blank" rel="noopener">Explore 234 scenarios</a><span>{snapshot.slotMinutes}-minute grid</span>',
+        '<a className="small-only" href="/study" target="_blank" rel="noopener">Explore 330 scenarios</a><span>{snapshot.slotMinutes}-minute grid</span>',
       )
   );
 }
@@ -118,9 +118,7 @@ export async function writeSite({ js, css, notices }) {
     const runtime = await asset(
       'study' + suffix,
       'js',
-      script[1]
-        .replace('../BenchRescue-offline.html?case=', '/?case=')
-        .replace('Try this outage offline →', 'Try this outage in the planner →'),
+      script[1].replace('../BenchRescue-offline.html?case=', '/?case='),
     );
     const page = input
       .replace(script[0], '<script defer src="' + runtime + '"></script>')
@@ -130,9 +128,7 @@ export async function writeSite({ js, css, notices }) {
       .replace(
         '<header><b>BenchRescue</b>',
         '<header><a style="color:inherit;text-decoration:none" aria-label="BenchRescue · Planner" href="/"><b>BenchRescue</b></a>',
-      )
-      .replace('The offline sandbox loads', 'The browser demo loads')
-      .replace('Откроется автономное приложение', 'Откроется приложение');
+      );
     await write('study' + suffix + '.html', page);
   }
   const paths = (await readdir(out, { recursive: true, withFileTypes: true })).filter((f) => f.isFile());

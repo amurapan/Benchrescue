@@ -2228,3 +2228,39 @@ body:has(dialog[open]) {
   color: var(--sub);
   margin-block: 4px 14px;
 }
+
+.move-scope {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.move-scope label {
+  display: grid;
+  gap: 6px;
+  font-weight: 550;
+  max-width: 100%;
+  color: #182d49;
+}
+.move-scope select {
+  width: 100%;
+  font-size: 14px;
+  min-width: 0;
+  font-weight: 450;
+}
+.move-scope > div {
+  flex: 1 1 295px;
+  overflow-wrap: anywhere;
+}
+.move-scope p {
+  margin: 2px 0 0;
+}
+.swap-check .move-scope {
+  margin-top: 12px;
+  padding-bottom: 0;
+}

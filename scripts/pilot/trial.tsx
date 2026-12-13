@@ -258,6 +258,8 @@ function Assisted({
       {error && <p role="alert">{error}</p>}
       {client && snap && (
         <Planner
+          scope="all"
+          scopeLocks={[]}
           preview
           s={snap}
           sc={sc}

@@ -102,7 +102,7 @@ try {
       document.querySelector('#reset').click();
       return unique;
     });
-    assert.equal(reviewed.length, 234);
+    assert.equal(reviewed.length, 330);
     const ids = new Set();
     for (const [date, dur, slot, type, link, detail, count, active] of reviewed) {
       const i = +new URL(link).searchParams.get('case') - 1;
@@ -126,7 +126,7 @@ try {
       links.add(link);
       ids.add(i);
     }
-    assert.equal(ids.size, 234);
+    assert.equal(ids.size, 330);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('[data-dur="60"]').click();
     await page.locator('#grid button').last().focus();
@@ -156,7 +156,10 @@ try {
         [test.equipmentId, String(test.startOffset), String(test.startOffset + test.duration)],
         href,
       );
-      if (process.env.FULL_RECALC || [0, 28, 45, 92, 150, 185, 198, 201, 219, 233].includes(id)) {
+      if (
+        process.env.FULL_RECALC ||
+        [0, 28, 45, 92, 150, 185, 198, 201, 219, 233, 234, 290, 329].includes(id)
+      ) {
         await p.locator('.calculate').click();
         if (test.flexible.status === 'INFEASIBLE') {
           await p.getByRole('heading', { name: 'What prevents a complete plan' }).waitFor();

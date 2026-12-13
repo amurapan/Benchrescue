@@ -5,6 +5,7 @@ import { Icon } from './Icon';
 import { Planner } from './Planner';
 import { ApplyDetails, ReviewDialog, IssuePanel, type Review } from './Review';
 import { type Snapshot, type Scenario, emptyScenario } from '../core/model';
+import { scopeScenario, type MoveScope } from '../core/scope';
 import { checkInput } from '../core/input';
 import { isSolution } from './presentation';
 import {
@@ -42,7 +43,8 @@ function App({ closePreview }: { closePreview?: () => void }) {
   const [page, setPage] = useState<Page>('recovery');
   const [busy, setBusy] = useState('Starting BenchRescue');
   const [error, setError] = useState('');
-  const [sc, setScenario] = useState<Scenario>(emptyScenario);
+  const [draft, setScenario] = useState<Scenario>(emptyScenario);
+  const [scope, setScope] = useState<MoveScope>('all');
   const [plans, setPlans] = useState<PlanRecord[]>([]);
   const [selected, setSelected] = useState(0);
   const [review, setReview] = useState<Review>();
@@ -53,6 +55,8 @@ function App({ closePreview }: { closePreview?: () => void }) {
   const [unconfigured, setUnconfigured] = useState(false);
   const initializing = useRef(false);
   const snapshot = lab?.snapshot;
+  const sc = snapshot ? scopeScenario(snapshot, draft, scope) : draft;
+  const scopeLocks = sc.frozenJobIds.filter((id) => !draft.frozenJobIds.includes(id));
   const top = () => window.scrollTo({ top: 0, behavior: 'instant' });
   async function task(label: string, work: () => Promise<void>) {
     setBusy(label);
@@ -67,7 +71,9 @@ function App({ closePreview }: { closePreview?: () => void }) {
     }
   }
   function editScenario(next: Scenario) {
-    setScenario(next);
+    // Never turn the temporary scope locks into manual commitments.
+    setScenario({ ...next, frozenJobIds: next.frozenJobIds.filter((id) => !scopeLocks.includes(id)) });
+    if (!next.outages.length) setScope('all');
     setPlans([]);
     setSelected(0);
     setApplied(undefined);
@@ -158,6 +164,7 @@ function App({ closePreview }: { closePreview?: () => void }) {
         );
       setLab({ snapshot: fresh.snapshot, canConfigure: fresh.canConfigure });
       setSelected(0);
+      setScope('all');
       setScenario(p.scenario);
       setPlans([p]);
       setApplied(undefined);
@@ -178,6 +185,7 @@ function App({ closePreview }: { closePreview?: () => void }) {
       setSelected(0);
       setPage('recovery');
       top();
+      setScope('all');
       setScenario(emptyScenario());
       try {
         const current = await client.call<Lab>('load', { projectKey });
@@ -298,7 +306,11 @@ function App({ closePreview }: { closePreview?: () => void }) {
               '-' +
               (applied?.planId ?? '')
             }
-            {...{ client, sc, plans, selected, applied }}
+            {...{ client, sc, plans, selected, applied, scope, scopeLocks }}
+            onScopeChange={(next) => {
+              editScenario(sc);
+              setScope(next);
+            }}
             s={snapshot}
             busy={!!busy}
             onChange={editScenario}
@@ -439,7 +451,7 @@ function Guide({ local, startPreview }: { local: boolean; startPreview: () => vo
         ],
         [
           'Mark the outage',
-          'Choose equipment and an offline interval in lab time. Inspect the blocked tests and try a direct switch. Lock any booking that must keep its time, equipment and operator. A lock can prevent recovery.',
+          'Choose equipment and an offline interval in lab time. Inspect the blocked tests and try a direct switch. Lock any booking that must keep its time, equipment and operator. A lock can prevent recovery. Open “Can I just switch equipment?” to narrow the search to blocked tests or include their dependents. Select “All unlocked tests” to lift that restriction. Your own locks stay in place.',
         ],
         [
           'Choose a plan',

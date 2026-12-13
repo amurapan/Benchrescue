@@ -21,6 +21,7 @@ interface Props {
   result?: SolveResult;
   client: Client;
   onLock?: (id: string) => void;
+  scopeLocks?: string[];
   busy: boolean;
   selectedJob?: string;
   onInspect: (id?: string) => void;
@@ -37,12 +38,14 @@ export function IssueLink({ client, issueKey }: { client: Client; issueKey: stri
   );
 }
 export function Lock({
+  held = false,
   j,
   sc,
   busy,
   onLock,
 }: {
   j: Job;
+  held?: boolean;
   sc: Scenario;
   busy: boolean;
   onLock: (id: string) => void;
@@ -52,12 +55,18 @@ export function Lock({
     <button
       className={'lock-button' + (locked ? ' locked' : '')}
       onClick={() => onLock(j.id)}
-      disabled={busy || j.frozen}
+      disabled={busy || j.frozen || held}
       aria-pressed={locked}
-      aria-label={(locked ? 'Unlock ' : 'Lock ') + j.issueKey}
+      aria-label={
+        j.frozen
+          ? j.issueKey + ' fixed in lab'
+          : held
+            ? j.issueKey + ' held by move restriction'
+            : (locked ? 'Unlock ' : 'Lock ') + j.issueKey
+      }
     >
       <Icon name={locked ? 'lock' : 'unlock'} size={15} />
-      {j.frozen ? 'Fixed in lab' : locked ? 'Unlock' : 'Lock'}
+      {j.frozen ? 'Fixed in lab' : held ? 'Held for check' : locked ? 'Unlock' : 'Lock'}
     </button>
   );
 }
@@ -93,7 +102,7 @@ function EquipmentGlyph({ kind }: { kind: string }) {
     </svg>
   );
 }
-export function Schedule({ s, sc, result, client, onLock, busy, selectedJob, onInspect }: Props) {
+export function Schedule({ s, sc, scopeLocks, result, client, onLock, busy, selectedJob, onInspect }: Props) {
   const [requestedDay, setDay] = useState(() => Math.floor((sc.outages[0]?.start ?? 0) / 1440));
   const [before, setBefore] = useState(false);
   const [trace, setTrace] = useState<number>();
@@ -408,7 +417,15 @@ export function Schedule({ s, sc, result, client, onLock, busy, selectedJob, onI
                 : ''}
             </p>
           </div>
-          {onLock && <Lock j={inspected} sc={sc} onLock={onLock} busy={busy} />}
+          {onLock && (
+            <Lock
+              held={scopeLocks?.includes(inspected.id)}
+              j={inspected}
+              sc={sc}
+              onLock={onLock}
+              busy={busy}
+            />
+          )}
           <button className="icon-button" onClick={() => onInspect()} aria-label="Close test details">
             <Icon name="close" size={17} />
           </button>
@@ -438,7 +455,15 @@ export function Schedule({ s, sc, result, client, onLock, busy, selectedJob, onI
   );
 }
 
-export function TestList({ s, sc, result, client, onLock, busy }: Props & { onLock: (id: string) => void }) {
+export function TestList({
+  s,
+  sc,
+  scopeLocks,
+  result,
+  client,
+  onLock,
+  busy,
+}: Props & { onLock: (id: string) => void }) {
   return (
     <details className="more test-list">
       <summary>All {pluralTests(s.jobs.length)} &amp; locks</summary>
@@ -474,7 +499,7 @@ export function TestList({ s, sc, result, client, onLock, busy }: Props & { onLo
                     <small>{j.deadlineType === 'hard' ? 'Required' : 'Target'}</small>
                   </td>
                   <td>
-                    <Lock j={j} sc={sc} onLock={onLock} busy={busy} />
+                    <Lock held={scopeLocks?.includes(j.id)} j={j} sc={sc} onLock={onLock} busy={busy} />
                   </td>
                 </tr>
               );

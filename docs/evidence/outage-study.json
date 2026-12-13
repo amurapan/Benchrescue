@@ -1,13 +1,28 @@
 {
-  "generatedAt": "2026-12-13T17:40:24.476Z",
+  "schemaVersion": 2,
+  "budget": {
+    "maxMs": 5000,
+    "maxNodes": 200000
+  },
+  "durations": [
+    30,
+    60,
+    120,
+    180
+  ],
   "runtime": "v24.22.3",
   "synthetic": true,
   "fixture": "src/fixtures/sample.ts • sampleSnapshot()",
   "dateOrigin": "2026-12-14T04:00:00.000Z",
   "timezone": "Asia/Almaty",
   "gridMinutes": 30,
-  "method": "For every device and shift, enumerate 1-, 2- and 3-hour outages fully inside the shift at half-hour starts. Use the original eight-test plan each time, before any work begins. Compare the same least-disruption solver and search budgets with all non-overlapping assignments frozen (limited) and without added locks (flexible). Validate every complete plan. An incomplete search is never counted as proof of impossibility.",
-  "scope": "A controlled comparison of two allowed sets of changes on one synthetic fixture. No operator performance, customer outcomes, frequency of outages or probability of recovery in a real lab is estimated.",
+  "method": "Every 30-, 60-, 120- or 180-minute outage fitting one shift, starting on a 30-minute boundary. Each run starts from the same eight assignments before the shift. The solver, hard constraints and least-disruption objective stay fixed. Only the extra locks change.",
+  "policies": {
+    "limited": "Only tests overlapping downtime on the failed device can change.",
+    "chain": "Directly blocked tests and all their transitive successors can change.",
+    "flexible": "All unlocked bookings can change. Minimize changed assignments after deadline checks."
+  },
+  "scope": "One synthetic fixture. Intervals overlap and are not independent or sampled by failure frequency. No comparison with staff, commercial software, customer savings or Forge latency. Case IDs are one-based array positions. The first 234 are stable.",
   "baseline": [
     {
       "test": "BR-101",
@@ -368,48 +383,66 @@
     ]
   },
   "summary": {
-    "total": 234,
-    "overlapsOriginalBooking": 78,
+    "total": 330,
+    "overlapsOriginalBooking": 98,
+    "recoveredOverlaps": {
+      "limited": 72,
+      "chain": 72,
+      "flexible": 90
+    },
+    "additionalByBlockedTest": {
+      "BR-101": 8,
+      "BR-103": 5,
+      "BR-105": 5
+    },
+    "additionalByDevice": {
+      "chamber-a": 8,
+      "electrical": 10
+    },
     "counts": {
-      "direct-sufficient": 56,
+      "direct-sufficient": 72,
       "infeasible": 8,
-      "unaffected": 156,
-      "wider-change-required": 14
+      "unaffected": 232,
+      "wider-change-required": 18
     },
     "limited": {
-      "INFEASIBLE": 22,
-      "OPTIMAL": 212
+      "INFEASIBLE": 26,
+      "OPTIMAL": 304
+    },
+    "chain": {
+      "INFEASIBLE": 26,
+      "OPTIMAL": 304
     },
     "flexible": {
       "INFEASIBLE": 8,
-      "OPTIMAL": 226
+      "OPTIMAL": 322
     },
     "byEquipment": [
       {
         "id": "chamber-a",
         "name": "Thermal chamber A",
         "counts": {
-          "direct-sufficient": 29,
-          "unaffected": 43,
-          "wider-change-required": 6
+          "direct-sufficient": 37,
+          "unaffected": 65,
+          "wider-change-required": 8
         }
       },
       {
         "id": "chamber-b",
         "name": "Thermal chamber B",
         "counts": {
-          "direct-sufficient": 12,
-          "unaffected": 66
+          "direct-sufficient": 16,
+          "unaffected": 94
         }
       },
       {
         "id": "electrical",
         "name": "Electrical bench",
         "counts": {
-          "direct-sufficient": 15,
+          "direct-sufficient": 19,
           "infeasible": 8,
-          "unaffected": 47,
-          "wider-change-required": 8
+          "unaffected": 73,
+          "wider-change-required": 10
         }
       }
     ]
@@ -430,6 +463,13 @@
       ],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -478,6 +518,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -516,6 +563,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -535,6 +589,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -566,6 +627,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -585,6 +653,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -616,6 +691,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -635,6 +717,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -666,6 +755,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -687,6 +783,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -741,6 +851,20 @@
         ],
         "nodes": 20
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -782,6 +906,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -810,6 +948,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -864,6 +1016,20 @@
         ],
         "nodes": 22
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -896,6 +1062,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -919,6 +1092,13 @@
       ],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -967,6 +1147,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1005,6 +1192,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1024,6 +1218,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -1055,6 +1256,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1074,6 +1282,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -1105,6 +1320,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1126,6 +1348,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1180,6 +1416,20 @@
         ],
         "nodes": 20
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1221,6 +1471,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1249,6 +1513,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1303,6 +1581,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1331,6 +1623,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1380,6 +1686,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1416,6 +1729,13 @@
       ],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -1460,6 +1780,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1479,6 +1806,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -1510,6 +1844,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1531,6 +1872,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1585,6 +1940,20 @@
         ],
         "nodes": 20
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1613,6 +1982,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1667,6 +2050,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1695,6 +2092,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -1749,6 +2160,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1791,6 +2216,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 39
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -1835,6 +2274,20 @@
         ],
         "nodes": 10
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 59
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1877,6 +2330,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 57
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -1921,6 +2388,20 @@
         ],
         "nodes": 10
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 55
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1953,6 +2434,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -1972,6 +2460,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2003,6 +2498,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2022,6 +2524,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2053,6 +2562,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2072,6 +2588,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2103,6 +2626,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2128,6 +2658,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2147,6 +2684,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2178,6 +2722,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2197,6 +2748,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2238,6 +2796,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 57
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -2282,6 +2854,20 @@
         ],
         "nodes": 10
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 55
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2324,6 +2910,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 53
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -2368,6 +2968,20 @@
         ],
         "nodes": 10
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 51
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2400,6 +3014,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2419,6 +3040,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2450,6 +3078,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2469,6 +3104,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2500,6 +3142,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2519,6 +3168,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2550,6 +3206,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2575,6 +3238,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2594,6 +3264,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2635,6 +3312,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 53
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -2679,6 +3370,20 @@
         ],
         "nodes": 10
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 51
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2721,6 +3426,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 49
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -2764,6 +3483,20 @@
           }
         ],
         "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 47
       },
       "flexible": {
         "status": "OPTIMAL",
@@ -2797,6 +3530,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2816,6 +3556,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2847,6 +3594,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2866,6 +3620,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2897,6 +3658,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2916,6 +3684,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -2947,6 +3722,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -2968,6 +3750,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -3029,6 +3825,26 @@
         ],
         "nodes": 20
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 20
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3063,6 +3879,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 18
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -3117,6 +3947,20 @@
         ],
         "nodes": 17
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 17
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3149,6 +3993,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3168,6 +4019,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3199,6 +4057,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3218,6 +4083,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3249,6 +4121,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3268,6 +4147,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3299,6 +4185,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3318,6 +4211,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3349,6 +4249,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3368,6 +4275,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3399,6 +4313,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3421,6 +4342,26 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 19
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 2,
@@ -3494,6 +4435,26 @@
         ],
         "nodes": 17
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 17
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3528,6 +4489,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 16
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -3582,6 +4557,20 @@
         ],
         "nodes": 14
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3614,6 +4603,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3633,6 +4629,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3664,6 +4667,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3683,6 +4693,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3714,6 +4731,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3733,6 +4757,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3764,6 +4795,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3783,6 +4821,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -3814,6 +4859,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3836,6 +4888,26 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 16
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 2,
@@ -3909,6 +4981,26 @@
         ],
         "nodes": 14
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          },
+          {
+            "test": "BR-104",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3956,6 +5048,20 @@
         ],
         "nodes": 14
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -3984,6 +5090,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 14
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -4029,6 +5149,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4048,6 +5175,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4079,6 +5213,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4098,6 +5239,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4129,6 +5277,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4148,6 +5303,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4179,6 +5341,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4198,6 +5367,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4229,6 +5405,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4248,6 +5431,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4279,6 +5469,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4298,6 +5495,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4329,6 +5533,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4348,6 +5559,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4379,6 +5597,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4398,6 +5623,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4429,6 +5661,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4448,6 +5687,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4479,6 +5725,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4498,6 +5751,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4529,6 +5789,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4548,6 +5815,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4579,6 +5853,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4598,6 +5879,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4629,6 +5917,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4648,6 +5943,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4679,6 +5981,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4698,6 +6007,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4729,6 +6045,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4748,6 +6071,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4779,6 +6109,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4804,6 +6141,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4823,6 +6167,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4854,6 +6205,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4873,6 +6231,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4904,6 +6269,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4923,6 +6295,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -4954,6 +6333,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -4973,6 +6359,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5004,6 +6397,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5023,6 +6423,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5054,6 +6461,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5073,6 +6487,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5104,6 +6525,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5123,6 +6551,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5154,6 +6589,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5173,6 +6615,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5200,6 +6649,13 @@
       "dependent": [],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -5240,6 +6696,13 @@
       "dependent": [],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -5287,6 +6750,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -5308,6 +6778,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -5355,6 +6839,13 @@
         "changes": [],
         "nodes": 4
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5393,6 +6884,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5412,6 +6910,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5443,6 +6948,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5462,6 +6974,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5493,6 +7012,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5512,6 +7038,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5543,6 +7076,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5562,6 +7102,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5593,6 +7140,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5614,6 +7168,13 @@
       "dependent": [],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -5661,6 +7222,13 @@
         "changes": [],
         "nodes": 0
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -5683,6 +7251,13 @@
       "dependent": [],
       "outcome": "infeasible",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -5717,6 +7292,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -5738,6 +7320,13 @@
       "dependent": [],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -5784,6 +7373,13 @@
         "changes": [],
         "nodes": 4
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5822,6 +7418,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5841,6 +7444,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5872,6 +7482,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5891,6 +7508,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -5922,6 +7546,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5947,6 +7578,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -5966,6 +7604,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6000,6 +7645,13 @@
         "changes": [],
         "nodes": 0
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -6022,6 +7674,13 @@
       "dependent": [],
       "outcome": "infeasible",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 0
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -6056,6 +7715,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -6084,6 +7750,13 @@
         "changes": [],
         "nodes": 2
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
       "flexible": {
         "status": "INFEASIBLE",
         "found": false,
@@ -6105,6 +7778,13 @@
       "dependent": [],
       "outcome": "wider-change-required",
       "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
+      "chain": {
         "status": "INFEASIBLE",
         "found": false,
         "changeCount": null,
@@ -6151,6 +7831,13 @@
         "changes": [],
         "nodes": 4
       },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 4
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6189,6 +7876,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6208,6 +7902,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6239,6 +7940,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6258,6 +7966,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6289,6 +8004,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6308,6 +8030,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6339,6 +8068,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6358,6 +8094,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6385,6 +8128,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -6426,6 +8183,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -6480,6 +8251,20 @@
         ],
         "nodes": 24
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6512,6 +8297,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6531,6 +8323,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6562,6 +8361,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6581,6 +8387,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6612,6 +8425,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6631,6 +8451,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6662,6 +8489,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6681,6 +8515,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6712,6 +8553,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6731,6 +8579,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -6758,6 +8613,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -6812,6 +8681,20 @@
         ],
         "nodes": 26
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6853,6 +8736,20 @@
         ],
         "nodes": 24
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6881,6 +8778,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -6935,6 +8846,20 @@
         ],
         "nodes": 20
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6967,6 +8892,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -6986,6 +8918,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -7017,6 +8956,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7036,6 +8982,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -7067,6 +9020,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7086,6 +9046,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -7117,6 +9084,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7138,6 +9112,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -7192,6 +9180,20 @@
         ],
         "nodes": 24
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1650,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 24
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7233,6 +9235,20 @@
         ],
         "nodes": 22
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1680,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7261,6 +9277,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1710,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -7315,6 +9345,20 @@
         ],
         "nodes": 18
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1740,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 18
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7343,6 +9387,20 @@
       "dependent": [],
       "outcome": "direct-sufficient",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1770,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 16
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 1,
@@ -7388,6 +9446,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7407,6 +9472,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -7438,6 +9510,13 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
@@ -7457,6 +9536,13 @@
       "dependent": [],
       "outcome": "unaffected",
       "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
@@ -7488,12 +9574,3531 @@
         "changes": [],
         "nodes": 9
       },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
       "flexible": {
         "status": "OPTIMAL",
         "found": true,
         "changeCount": 0,
         "changes": [],
         "nodes": 80
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 0,
+      "duration": 30,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 167
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 30,
+      "duration": 30,
+      "direct": [
+        "BR-101"
+      ],
+      "dependent": [
+        "BR-103"
+      ],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 2
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-101",
+            "start": 0,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 163
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 60,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 90,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 120,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 150,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 180,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 210,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 240,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 270,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 300,
+      "duration": 30,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 330,
+      "duration": 30,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 360,
+      "duration": 30,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 20
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 390,
+      "duration": 30,
+      "direct": [
+        "BR-106"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 22
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-106",
+            "start": 300,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 420,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-14",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 450,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 1440,
+      "duration": 30,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 39
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 1470,
+      "duration": 30,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 39
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 1500,
+      "duration": 30,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 59
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 1530,
+      "duration": 30,
+      "direct": [
+        "BR-107"
+      ],
+      "dependent": [
+        "BR-108"
+      ],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 57
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-107",
+            "start": 1440,
+            "equipment": "chamber-b",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 1560,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 1590,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 1620,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 1650,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 1680,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 1710,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 1740,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 1770,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 1800,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 1830,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 1860,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-a",
+      "day": "2026-12-15",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 1890,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 0,
+      "duration": 30,
+      "direct": [
+        "BR-102"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 148
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 30,
+      "duration": 30,
+      "direct": [
+        "BR-102"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-102",
+            "start": 120,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 144
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 60,
+      "duration": 30,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 19
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 19
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 90,
+      "duration": 30,
+      "direct": [
+        "BR-104"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 18
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 18
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-104",
+            "start": 60,
+            "equipment": "chamber-a",
+            "operator": "owen"
+          }
+        ],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 120,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 150,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 180,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 89
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 210,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 240,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 270,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 300,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 330,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 360,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 390,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 420,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-14",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 450,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 1440,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 1470,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 1500,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 1530,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 1560,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 1590,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 1620,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 1650,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 1680,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 108
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 1710,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 110
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 1740,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 1770,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 1800,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 1830,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 1860,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "chamber-b",
+      "day": "2026-12-15",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 1890,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 0,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 91
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 30,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 91
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 60,
+      "duration": 30,
+      "direct": [
+        "BR-103"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-103",
+            "start": 90,
+            "equipment": "electrical",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 150,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 86
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 90,
+      "duration": 30,
+      "direct": [
+        "BR-103"
+      ],
+      "dependent": [],
+      "outcome": "wider-change-required",
+      "limited": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "chain": {
+        "status": "INFEASIBLE",
+        "found": false,
+        "changeCount": null,
+        "changes": [],
+        "nodes": 5
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 2,
+        "changes": [
+          {
+            "test": "BR-103",
+            "start": 120,
+            "equipment": "electrical",
+            "operator": "maya"
+          },
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 87
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 120,
+      "duration": 30,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 150,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 12
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 150,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 12
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 150,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 84
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 150,
+      "duration": 30,
+      "direct": [
+        "BR-105"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 10
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-105",
+            "start": 180,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 180,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 210,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 240,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 270,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 300,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 330,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 360,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 390,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 420,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-14",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 450,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:00",
+      "end": "09:30",
+      "startOffset": 1440,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "09:30",
+      "end": "10:00",
+      "startOffset": 1470,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:00",
+      "end": "10:30",
+      "startOffset": 1500,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "10:30",
+      "end": "11:00",
+      "startOffset": 1530,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:00",
+      "end": "11:30",
+      "startOffset": 1560,
+      "duration": 30,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 28
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1590,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 92
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "11:30",
+      "end": "12:00",
+      "startOffset": 1590,
+      "duration": 30,
+      "direct": [
+        "BR-108"
+      ],
+      "dependent": [],
+      "outcome": "direct-sufficient",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 26
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 1,
+        "changes": [
+          {
+            "test": "BR-108",
+            "start": 1620,
+            "equipment": "electrical",
+            "operator": "maya"
+          }
+        ],
+        "nodes": 96
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:00",
+      "end": "12:30",
+      "startOffset": 1620,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "12:30",
+      "end": "13:00",
+      "startOffset": 1650,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:00",
+      "end": "13:30",
+      "startOffset": 1680,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "13:30",
+      "end": "14:00",
+      "startOffset": 1710,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:00",
+      "end": "14:30",
+      "startOffset": 1740,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "14:30",
+      "end": "15:00",
+      "startOffset": 1770,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "15:00",
+      "end": "15:30",
+      "startOffset": 1800,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "15:30",
+      "end": "16:00",
+      "startOffset": 1830,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "16:00",
+      "end": "16:30",
+      "startOffset": 1860,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 88
+      }
+    },
+    {
+      "equipmentId": "electrical",
+      "day": "2026-12-15",
+      "start": "16:30",
+      "end": "17:00",
+      "startOffset": 1890,
+      "duration": 30,
+      "direct": [],
+      "dependent": [],
+      "outcome": "unaffected",
+      "limited": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "chain": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 9
+      },
+      "flexible": {
+        "status": "OPTIMAL",
+        "found": true,
+        "changeCount": 0,
+        "changes": [],
+        "nodes": 90
       }
     }
   ]
