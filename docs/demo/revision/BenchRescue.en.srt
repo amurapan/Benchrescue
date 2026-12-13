@@ -1,0 +1,272 @@
+1
+00:00:00,000 --> 00:00:02,033
+It's nine in the morning.
+
+2
+00:00:02,033 --> 00:00:04,167
+The first thermal chamber just failed.
+
+3
+00:00:04,167 --> 00:00:07,367
+This battery test takes an hour. It's due at ten.
+
+4
+00:00:07,367 --> 00:00:09,967
+The backup chamber? Already booked.
+
+5
+00:00:09,967 --> 00:00:12,533
+BenchRescue helps test coordinators
+
+6
+00:00:12,533 --> 00:00:15,500
+rebuild a lab schedule, right inside Jira.
+
+7
+00:00:15,500 --> 00:00:19,167
+These are eight sample issues in a real Jira project.
+
+8
+00:00:19,167 --> 00:00:21,867
+You can try the schedule without writing anything.
+
+9
+00:00:21,867 --> 00:00:24,833
+For this run, I'll create the issues.
+
+10
+00:00:24,833 --> 00:00:27,733
+I have two thermal chambers, one electrical bench,
+
+11
+00:00:27,733 --> 00:00:30,000
+and two qualified operators.
+
+12
+00:00:30,000 --> 00:00:32,667
+In a working lab, I'd connect existing issues
+
+13
+00:00:32,667 --> 00:00:35,733
+and enter these constraints before the shift.
+
+14
+00:00:35,733 --> 00:00:38,400
+The first chamber is offline until noon.
+
+15
+00:00:38,400 --> 00:00:40,333
+The battery test is blocked.
+
+16
+00:00:40,333 --> 00:00:42,267
+The insulation test depends on it.
+
+17
+00:00:42,267 --> 00:00:44,567
+That doesn't mean it has to move.
+
+18
+00:00:44,567 --> 00:00:46,900
+Watch what happens if I switch chambers
+
+19
+00:00:46,900 --> 00:00:48,933
+and keep everything else the same.
+
+20
+00:00:48,933 --> 00:00:51,900
+The cold start test already has that slot.
+
+21
+00:00:51,900 --> 00:00:54,633
+What if the battery test is locked in place?
+
+22
+00:00:54,633 --> 00:00:56,500
+There's no valid schedule.
+
+23
+00:00:56,500 --> 00:01:00,300
+BenchRescue tells me why, and gives me nothing to apply.
+
+24
+00:01:00,300 --> 00:01:03,833
+I'll release that lock and run the same outage again.
+
+25
+00:01:03,833 --> 00:01:05,700
+Now I have two options.
+
+26
+00:01:05,700 --> 00:01:08,333
+Both meet all eight required deadlines.
+
+27
+00:01:08,333 --> 00:01:11,033
+Earlier completion changes four bookings.
+
+28
+00:01:11,033 --> 00:01:14,000
+It brings total waiting time down to six hours.
+
+29
+00:01:14,000 --> 00:01:15,867
+That's time the tests spend waiting
+
+30
+00:01:15,867 --> 00:01:18,100
+after they're ready, added together.
+
+31
+00:01:18,100 --> 00:01:20,400
+The team already knows today's schedule.
+
+32
+00:01:20,400 --> 00:01:22,833
+I'd accept nine hours of combined waiting
+
+33
+00:01:22,833 --> 00:01:25,467
+to keep six bookings in place.
+
+34
+00:01:25,467 --> 00:01:27,000
+Here's the first move.
+
+35
+00:01:27,000 --> 00:01:29,300
+The battery test switches to chamber B
+
+36
+00:01:29,300 --> 00:01:31,233
+and still finishes at ten.
+
+37
+00:01:31,233 --> 00:01:33,267
+That displaces the cold start.
+
+38
+00:01:33,267 --> 00:01:36,233
+The next hour is booked, so it moves to eleven,
+
+39
+00:01:36,233 --> 00:01:39,267
+just in time for its noon deadline.
+
+40
+00:01:39,267 --> 00:01:42,333
+The insulation test can still start at ten.
+
+41
+00:01:42,333 --> 00:01:45,500
+Its operator is free, and the battery test is done.
+
+42
+00:01:45,500 --> 00:01:47,800
+A separate validator checks equipment,
+
+43
+00:01:47,800 --> 00:01:51,100
+qualifications, dependencies, and deadlines.
+
+44
+00:01:51,100 --> 00:01:53,600
+Before I approve, I can see both changes
+
+45
+00:01:53,600 --> 00:01:57,000
+and the exact downtime going on the lab calendar.
+
+46
+00:01:57,000 --> 00:01:58,733
+Now I'll apply the plan.
+
+47
+00:01:58,733 --> 00:02:00,767
+Forge uses my Jira permissions
+
+48
+00:02:00,767 --> 00:02:03,833
+and checks that the source hasn't changed.
+
+49
+00:02:03,833 --> 00:02:06,033
+Each assignment is written and read back.
+
+50
+00:02:06,033 --> 00:02:07,967
+Let's check the first issue.
+
+51
+00:02:07,967 --> 00:02:10,300
+There's chamber B, at nine, with Maya.
+
+52
+00:02:10,300 --> 00:02:13,000
+The schedule lives in an issue property.
+
+53
+00:02:13,000 --> 00:02:17,067
+The Jira assignee, due date and status stay as they were.
+
+54
+00:02:17,067 --> 00:02:18,833
+Let's try another outage.
+
+55
+00:02:18,833 --> 00:02:22,100
+The electrical bench is down from ten to eleven.
+
+56
+00:02:22,100 --> 00:02:24,400
+This time I'll ask the Rovo agent.
+
+57
+00:02:24,400 --> 00:02:26,833
+It reads the lab, simulates the outage,
+
+58
+00:02:26,833 --> 00:02:29,200
+and asks to save a proposal.
+
+59
+00:02:29,200 --> 00:02:32,133
+One booking is blocked. Two need to move.
+
+60
+00:02:32,133 --> 00:02:34,667
+I'll open that same proposal in Jira.
+
+61
+00:02:34,667 --> 00:02:37,967
+I can review it here, or leave it unapplied.
+
+62
+00:02:37,967 --> 00:02:42,233
+An external client can also call the Forge MCP server.
+
+63
+00:02:42,233 --> 00:02:44,200
+The server exposes four tools.
+
+64
+00:02:44,200 --> 00:02:47,267
+Read, simulate, prepare, and explain.
+
+65
+00:02:47,267 --> 00:02:50,333
+Here, the client retrieves the very same proposal.
+
+66
+00:02:50,333 --> 00:02:52,700
+There's no tool to apply it.
+
+67
+00:02:52,700 --> 00:02:55,367
+One failed chamber. Two changes.
+
+68
+00:02:55,367 --> 00:02:58,267
+All eight deadlines kept.
+

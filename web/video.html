@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- META -->
+    <title>BenchRescue in Jira · 2 min 58 sec</title>
+    <link rel="stylesheet" href="VIDEO_CSS" />
+    <script defer src="VIDEO_JS"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Site">
+        <a class="brand" href="/"><img src="/mark.svg" width="28" height="28" alt="" />BenchRescue</a>
+        <a class="study" href="/study" data-ru="234 сценария">234 scenarios</a>
+        <a class="open" href="/" data-ru="В планировщик">Open planner</a>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <h1 data-ru="Как спасти восемь испытаний, если сломалась термокамера?">
+          One chamber failed. Can all eight tests finish on time?
+        </h1>
+        <a id="language" lang="ru" href="?lang=ru">По-русски</a>
+      </div>
+      <div class="screening">
+        <section aria-label="BenchRescue in Jira">
+          <video
+            id="demo"
+            controls
+            preload="metadata"
+            playsinline
+            poster="/media/cover.png"
+            aria-label="BenchRescue in Jira"
+          >
+            <source src="/media/benchrescue.mp4" type="video/mp4" />
+            <track kind="metadata" srclang="ru" label="Русский" src="/media/ru.vtt" />
+            <track kind="metadata" srclang="en" label="English" src="/media/en.vtt" />
+            <a href="/media/benchrescue.mp4">Download the video</a>
+          </video>
+          <div id="translation" lang="ru" hidden></div>
+          <div class="files">
+            <a download href="/media/benchrescue.mp4" data-ru="Скачать видео · 37 МБ"
+              >Download film · 37 MB</a
+            >
+            <a download href="/media/en.srt" lang="en">English SRT</a>
+            <a download href="/media/ru.srt" lang="ru">Русский SRT</a>
+          </div>
+        </section>
+        <aside aria-labelledby="chapter-title">
+          <div class="label">
+            <h2 id="chapter-title" data-ru="Главы">Chapters</h2>
+            <span>02:58</span>
+          </div>
+          <ol>
+            <li>
+              <button data-frame="0" aria-current="true">
+                <time>00:00</time><span data-ru="Авария в девять утра">The 9 a.m. outage</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="465">
+                <time>00:15</time><span data-ru="Задачи лаборатории в Jira">Set up the lab in Jira</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="1072">
+                <time>00:35</time
+                ><span data-ru="Почему простая замена не спасёт">Why a direct swap fails</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="1915">
+                <time>01:03</time><span data-ru="Два варианта расписания">Compare two plans</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="2564">
+                <time>01:25</time><span data-ru="Какие два теста сдвинутся">Trace both changes</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="3333">
+                <time>01:51</time><span data-ru="Запись и проверка в Jira">Approve and verify in Jira</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="4112">
+                <time>02:17</time><span data-ru="Вторая поломка с Rovo">A second outage with Rovo</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="4739">
+                <time>02:37</time><span data-ru="Тот же план через MCP">Retrieve the plan via MCP</span>
+              </button>
+            </li>
+            <li>
+              <button data-frame="5181">
+                <time>02:52</time><span data-ru="Все восемь в срок">All eight on time</span>
+              </button>
+            </li>
+          </ol>
+        </aside>
+      </div>
+      <p
+        class="note"
+        data-ru="Запись сделана в тестовой Jira на учебных данных. Английская озвучка синтезирована. Паузы сокращены. В эпизоде с MCP показаны записанные ответы сервера."
+      >
+        Recorded on a Jira development site with sample lab data and synthesized English narration. Waiting
+        periods are shortened. The MCP scene uses recorded server responses.
+      </p>
+      <details hidden>
+        <summary data-ru="Текст видео по времени">Read the transcript</summary>
+        <div id="transcript"></div>
+      </details>
+    </main>
+  </body>
+</html>

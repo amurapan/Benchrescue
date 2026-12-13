@@ -1,0 +1,7 @@
+# Keep checked evidence and caption files identical across operating systems.
+docs/evidence/outage-study.json -text
+docs/demo/revision/*.srt -text whitespace=-blank-at-eof
+docs/demo/revision/*.vtt -text whitespace=-blank-at-eof
+*.mp4 binary
+*.png binary
+*.woff2 binary

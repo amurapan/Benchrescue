@@ -4,6 +4,14 @@ Recover an industrial test schedule after equipment fails. Identify exposed work
 
 Built for Codegeist 2026, **Apps for Specialized Industries**, with a Forge Custom UI, Jira issue panel, Rovo agent and `rovo:mcp` tools.
 
+[Try the planner](https://benchrescue.vercel.app/) · [Watch the 2:58 demo](https://benchrescue.vercel.app/video) · [Explore 234 outages](https://benchrescue.vercel.app/study) · [Видео с переводом](https://benchrescue.vercel.app/video?lang=ru) · [Сценарии](https://benchrescue.vercel.app/study-ru)
+
+## Try one recovery
+
+Open the planner and choose **Find recovery options**. Under **Least disruption**, choose **Trace moves** and then **Next move**. The battery keeps its 09:00 start on chamber B. Cold start moves to 11:00. Choose **Review changes** to see the two edits before approving them.
+
+The public site runs the scheduling engine and validator in your tab with sample data. It has no Jira connection, login, or server-side storage. Reload to reset the lab. The video shows the installed Forge app on a Jira development site. Rovo, MCP and Jira write-back require the Forge installation.
+
 ## Run locally
 
 Use Node **24.22.3** (see `.nvmrc`) and npm. On NixOS:
@@ -27,6 +35,21 @@ npm run forge -- lint
 Outside the Nix development shell, install Playwright's Chromium with `npx playwright install chromium`, or set `BENCHRESCUE_CHROMIUM` to a compatible executable. `.local/toolchain.json` is an ignored machine-specific fallback, not part of the distributable application.
 
 The Nix flake is deliberately isolated under `toolchain/`: evaluating `path:.` at the application root would copy `node_modules` and build artifacts into the Nix store after each change.
+
+## Reproduce the public site
+
+From a clean checkout with Node 24, run the following commands.
+
+```sh
+npm ci --ignore-scripts --no-fund --no-audit
+npm run build:web
+npm run test:web
+npm run test:web -- https://benchrescue.vercel.app
+```
+
+The local check starts and shuts down a preview server. Both checks need Chromium with H.264 playback support. They test the approval flow, all links on both language versions of the outage study, two caption sets, chapter seeking and responsive layouts. The first command installs dependencies and the build writes only the selected static files to `dist-web/`.
+
+The Vercel configuration uses clean URLs for `/video`, `/study` and `/study-ru`. Publish the static output with the response headers in [vercel.json](vercel.json). The hosted sample is independent of Forge deployments. For a single-file rehearsal without a server, use `node scripts/offline-demo.mjs` and open `docs/BenchRescue-offline.html`.
 
 ## What works
 
