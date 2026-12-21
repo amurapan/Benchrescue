@@ -37,6 +37,15 @@ docs/demo/revision/*
 !docs/demo/revision/BenchRescue.ru.srt
 !docs/demo/revision/BenchRescue.en.vtt
 !docs/demo/revision/BenchRescue.ru.vtt
+!docs/screenshots/
+docs/screenshots/*
+!docs/screenshots/revision/
+docs/screenshots/revision/*
+!docs/screenshots/revision/02-conflict.png
+!docs/screenshots/revision/03-options.png
+!docs/screenshots/revision/05-review.png
+!docs/screenshots/revision/09-agent.png
+!docs/screenshots/revision/11-issue.png
 scripts/compare-layouts.mjs
 scripts/review-documents.mjs
 scripts/verify-review.mjs
